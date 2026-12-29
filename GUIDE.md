@@ -504,6 +504,8 @@ On completion, Studio refreshes ComfyUI, selects and saves the required models a
 
 Automatic packages cover BiRefNet, the FLUX.2 klein 4B edit components plus BiRefNet, DreamShaper 8 for SD 1.5, SDXL base 1.0, standard Hunyuan3D 2, and TRELLIS.2. Already-selected compatible weights are preserved. Hunyuan3D 2mini, other checkpoints, optional IP-Adapter, Ollama naming, native nodes and gated Animator models still require their documented setup. **Review model settings** and **Backend connections** remain available for those cases; Studio never silently switches profiles or accepts model access terms for you.
 
+From a source checkout, run `npm run verify:model -- "C:\path\to\model.safetensors"` to check an existing local file for a malformed header or incomplete tensor byte ranges. The check is read-only, needs no backend, and exits nonzero on failure. It does not read or checksum the tensor payload, validate model types against their shapes, or confirm that the file belongs in a particular ComfyUI folder or works for inference. Compare the full checksum with the publisher's when available. The in-app Model Doctor is not part of this check.
+
 | Stage | Supported profile | Estimated available GPU budget | Setup |
 |---|---|---|---|
 | Scene | SD 1.5 / DreamShaper 8, 512px | 4 GB | Complete checkpoint in `ComfyUI\models\checkpoints` |
